@@ -3,7 +3,6 @@ import mongoose from "mongoose"
 import cors from "cors"
 import dotenv from "dotenv"
 dotenv.config()
-console.log(process.env.GEMINI_API_KEY)
 import chatRoutes from "./routes/chatRoutes.js"
 import userRoutes from "./routes/userRoutes.js"
 import aiRoutes from "./routes/aiRoutes.js"
@@ -26,6 +25,12 @@ mongoose.connect(process.env.MONGO_URI)
     console.log(err)
 })
 
-app.listen(3000, () => {
-    console.log("Server Running on Port 3000")
-})
+// Vercel's serverless runtime imports `app` directly and handles requests
+// itself, so only start listening on a port for local development.
+if (!process.env.VERCEL) {
+    app.listen(3000, () => {
+        console.log("Server Running on Port 3000")
+    })
+}
+
+export default app

@@ -4,7 +4,6 @@ import dotenv from "dotenv"
 dotenv.config()
 
 const router = express.Router()
-console.log(process.env.GEMINI_API_KEY)
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY)
 
 router.post("/", async (req, res) => {
